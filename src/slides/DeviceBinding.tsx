@@ -1,5 +1,5 @@
 import { TechSlide, techSteps, type TechSlideProps } from '../deck/TechSlide'
-import { DetailSlide, detailSteps, Item, type DetailSlideProps } from '../deck/DetailSlide'
+import { DetailSlide, detailSteps, Item, Ref, type DetailSlideProps } from '../deck/DetailSlide'
 
 export const binding: TechSlideProps = {
   kicker: 'Device Binding · регистрация',
@@ -28,25 +28,32 @@ export const binding: TechSlideProps = {
 export const bindingDetail: DetailSlideProps = {
   kicker: 'Device Binding · детали',
   title: <>Device Binding: <em>кто использует и как обходят</em></>,
-  tagline: 'Ломают только железом',
+  tagline: 'Ломают украденными ключами, эксплойтами и фермами',
   columns: [
     { label: 'Кто использует', items: [
       <Item lead="Play Integrity" sub="STRONG опирается на аттестацию чипа" ex="Uber, TikTok, Stripe, Google Wallet" />,
-      <Item lead="Passkeys" sub="ключ в чипе телефона" ex="WhatsApp, Amazon" />,
       <Item lead="Apple App Attest" sub="тот же принцип на iOS" />,
       <Item lead="Approov" sub="аттестация в своём брокере" />,
+      <Item lead="LINE" sub="свой сервис аттестации, с декабря 2023" />,
     ] },
     { label: 'Как обходят', color: 'var(--red)', items: [
-      <Item lead="Утёкший keybox + TrickyStore" sub="поддельная аттестация до отзыва ключа" />,
+      <Item lead={<>Утёкший keybox + TrickyStore<Ref n={1} /></>} sub="поддельная аттестация до отзыва ключа" />,
       <Item lead="Ферма устройств" sub="живой телефон подписывает, ключ не отдаёт" />,
-      <Item lead="Эксплойт ОС или TEE" sub="root без разблокировки: редко и дорого" />,
+      <Item lead={<>Эксплойт ОС или TEE<Ref n={2} /></>} sub="root без разблокировки: редко и дорого" />,
     ] },
     { label: 'Чем закрывается', color: 'var(--violet)', items: [
-      <Item lead="Список отзыва Google" sub="утёкший keybox отзывают за дни" />,
-      <Item lead="Лимиты на установку" sub="ферма упирается в число телефонов" />,
+      <Item lead={<>Список отзыва Google<Ref n={3} /></>} sub="утёкший keybox отзывают от дней до месяцев" />,
+      <Item lead="Лимиты на ключ установки" sub="ферма упирается в число телефонов" />,
+      <Item lead="Сверка цепочки с моделью" sub="и строгая проверка загрузки" />,
       <Item lead="Runtime-сигналы и refresh" sub="видят изменения после регистрации" />,
-      <Item lead="Нет аттестации" sub="низкий tier и step-up" />,
+      <Item lead={<>Нет аттестации<Ref n={4} /></>} sub="низкий tier и step-up" />,
     ] },
+  ],
+  notes: [
+    'Guardsquare, январь 2026: keybox расходятся через Magisk-модули и форумы; Remote Key Attestation держит keybox на хост-телефоне и обслуживает им многих клиентов',
+    'По словам автора snapcap, публичных извлечений не было с CVE-2022-20233 (2022)',
+    'Warden Supreme: дни или пара недель после массовой огласки; Licel, август 2026: злоупотребляемые ключи видят в среднем на 2 месяца раньше',
+    'Android Developers: аттестация обязательна с Android 8.0; на старых устройствах и без GMS её может не быть',
   ],
 }
 

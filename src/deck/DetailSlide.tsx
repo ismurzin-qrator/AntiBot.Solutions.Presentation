@@ -12,6 +12,8 @@ export interface DetailSlideProps {
   columns: Column[]
   /** Optional closing line, shown one step after the last column. */
   conclusion?: ReactNode
+  /** Optional source captions at the bottom, always visible. */
+  notes?: ReactNode[]
 }
 
 export const detailSteps = (p: Pick<DetailSlideProps, 'columns' | 'conclusion'>) => p.columns.length + (p.conclusion ? 1 : 0)
@@ -69,9 +71,26 @@ export function DetailSlide(p: DetailSlideProps & { step: number }) {
         ))}
       </div>
       {p.conclusion && <Conclusion on={p.step > p.columns.length}>{p.conclusion}</Conclusion>}
+      {p.notes && <Notes notes={p.notes} />}
     </div>
   )
 }
+
+/** Source captions at the bottom of a slide, numbered to match superscripts in the items. */
+export function Notes({ notes }: { notes: ReactNode[] }) {
+  return (
+    <div style={{ position: 'absolute', left: 72, right: 72, bottom: 62, display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13, lineHeight: 1.35, color: 'var(--dim)' }}>
+      {notes.map((n, i) => (
+        <div key={i}><span className="mono" style={{ marginRight: 8 }}>{i + 1}</span>{n}</div>
+      ))}
+    </div>
+  )
+}
+
+/** Superscript marker that points to a caption in Notes. */
+export const Ref = ({ n }: { n: number }) => (
+  <sup style={{ fontSize: '0.7em', color: 'var(--dim)', marginLeft: 2 }}>{n}</sup>
+)
 
 /** Bottom line with the slide's takeaway. */
 export function Conclusion({ on, children }: { on: boolean; children: ReactNode }) {

@@ -7,7 +7,7 @@ export const ATTACKERS: Attacker[] = [
   { id: 'emulator', name: 'Эмулятор' },
   { id: 'repack', name: 'Перепакованное приложение' },
   { id: 'root', name: 'Root, загрузчик открыт', hint: 'чип честно отвечает: загрузчик открыт' },
-  { id: 'keybox', name: 'Root + утёкший keybox', hint: 'украденный ключ врёт: «загрузчик закрыт»' },
+  { id: 'keybox', name: 'Root + keybox или эксплойт', hint: 'украденный ключ или взломанная ОС: «загрузчик закрыт»' },
   { id: 'farm', name: 'Ферма настоящих телефонов' },
 ]
 

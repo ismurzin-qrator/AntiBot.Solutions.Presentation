@@ -29,10 +29,10 @@ export const bindingVerdict: VerdictSlideProps = {
     emulator: { status: 'closed', why: 'нет аппаратного ключа и цепочки Google' },
     repack: { status: 'closed', why: 'в сертификате чужая подпись APK' },
     root: { status: 'closed', why: 'загрузчик открыт, а разблокировка стирает ключи' },
-    keybox: { status: 'open', why: 'подделанная аттестация до отзыва ключа', next: 'отзыв, runtime, телеметрия' },
+    keybox: { status: 'open', why: 'аттестация подделана или ОС взломана после загрузки', next: 'отзыв, патчи, лимиты, runtime' },
     farm: { status: 'open', why: 'настоящие чипы, телефон подписывает по команде', next: 'лимиты, поведение, step-up' },
   },
-  conclusion: 'Остаются утёкшие ключи и настоящие телефоны',
+  conclusion: 'Остаются обманутая аттестация и настоящие телефоны',
 }
 
 export const HashVerdictSlide = ({ step }: { step: number }) => <VerdictSlide {...hashVerdict} step={step} />

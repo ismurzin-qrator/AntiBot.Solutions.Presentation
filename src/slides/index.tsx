@@ -10,7 +10,7 @@ import { HashVerdictSlide, BindingVerdictSlide, verdictSteps } from './Verdicts'
 import { ProvidersSlide, providersSteps } from './Providers'
 import { layerDefs } from './Layers'
 import { MatrixSummarySlide, matrixStepsN, SdkSlide, E2ESlide, e2eSteps, LadderSlide, ladderSteps, OptionsSlide, optionsSteps } from './Assembly'
-import { MarketSlide, marketSteps, CompareSlide, compareSteps, ServicepipeSlide, servicepipeSteps, AaasSlide, aaasSteps, QuestionsSlide, SourcesSlide } from './Market'
+import { MarketSlide, marketSteps, CompareSlide, compareSteps, ServicepipeSlide, servicepipeSteps, AaasSlide, aaasSteps, RustoreSlide, rustoreSteps, QuestionsSlide, SourcesSlide } from './Market'
 
 const DB = 'Device Binding'
 
@@ -48,6 +48,7 @@ export const slides: SlideDef[] = [
   { id: 'compare', section: 'Рынок', title: 'Сравнение с референсами', steps: compareSteps, render: (s) => <CompareSlide step={s} /> },
   { id: 'servicepipe', section: 'Рынок', title: 'Servicepipe и Qrator', steps: servicepipeSteps, render: (s) => <ServicepipeSlide step={s} /> },
   { id: 'aaas', section: 'Рынок', title: 'Аттестация как сервис', steps: aaasSteps, render: (s) => <AaasSlide step={s} /> },
+  { id: 'rustore', section: 'Рынок', title: 'Аттестация как сервис: RuStore', steps: rustoreSteps, render: (s) => <RustoreSlide step={s} /> },
   { id: 'questions', section: 'Обсуждение', title: 'Вопросы', steps: 0, render: () => <QuestionsSlide /> },
   { id: 'sources', section: 'Обсуждение', title: 'Источники', steps: 0, render: () => <SourcesSlide /> },
 ]

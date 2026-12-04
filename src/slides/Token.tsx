@@ -7,7 +7,7 @@ import { Warn } from '../deck/ui'
 export const signing: TechSlideProps = {
   kicker: 'Device Binding · подпись запроса',
   title: <>Подпись <em>запроса</em></>,
-  tagline: 'Без телефона запрос не подписать',
+  tagline: 'Без телефона запрос не подписать, кроме keybox',
   lanes: [
     { id: 'sdk', label: 'SDK', kind: 'app' },
     { id: 'tee', label: 'TEE', kind: 'tee' },
@@ -22,7 +22,7 @@ export const signing: TechSlideProps = {
   ],
   points: [
     { label: 'Доказывает', text: 'Запрос отправила зарегистрированная установка, его не меняли', tone: 'ok' },
-    { label: 'Закрывает', text: 'Повтор, подмену тела, подпись на сервере' },
+    { label: 'Закрывает', text: 'Повтор, подмену тела, подпись на сервере без keybox' },
     { label: 'Не доказывает', text: 'Что за телефоном человек' },
   ],
   cost: { level: 4, word: 'нужен телефон' },

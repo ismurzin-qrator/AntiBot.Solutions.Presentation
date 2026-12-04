@@ -63,7 +63,7 @@ export const compare: MatrixSlideProps = {
   ],
   cols: COLS,
   cells: {
-    approov: r('full', 'unk', 'part', 'full', 'unk', 'part'),
+    approov: r('full', 'full', 'part', 'full', 'unk', 'part'),
     human: r('unk', 'unk', 'full', 'unk', 'part', 'full'),
     kasada: r('unk', 'unk', 'full', 'unk', 'full', 'full'),
     akamai: r('unk', 'unk', 'full', 'unk', 'part', 'full'),
@@ -74,7 +74,7 @@ export const compare: MatrixSlideProps = {
   },
   legend: { full: 'есть', part: 'частично', none: 'не опубликовано' },
   note: '? нет публичных данных · — не про это',
-  conclusion: 'Аттестацию, подпись и решение на edge вместе в публичных документах я не нашёл',
+  conclusion: 'Аттестацию, подпись и решение на edge вместе публично документирует только Approov',
 }
 
 export const compareSteps = matrixSteps(compare)
@@ -135,6 +135,37 @@ export const aaas: DetailSlideProps = {
 
 export const aaasSteps = detailSteps(aaas)
 export const AaasSlide = ({ step }: { step: number }) => <DetailSlide {...aaas} step={step} />
+
+/* ---------- attestation as a service: RuStore ---------- */
+
+export const rustore: DetailSlideProps = {
+  kicker: 'Возможность',
+  title: <>Аттестация как сервис: <em>RuStore</em></>,
+  tagline: 'Аналог Play Integrity для установок вне Google Play',
+  columns: [
+    { label: 'Почему RuStore', items: [
+      <Item lead="Предустановлен" sub="обязателен на смартфонах, продаваемых в РФ" />,
+      <Item lead={<>73 млн в месяц<Warn /></>} sub="аудитория, сентябрь 2026" />,
+      <Item lead="Play Integrity урезана" sub="без лицензии Play: нет STRONG и доп. сигналов" />,
+    ] },
+    { label: 'Интегрируемся сами', color: 'var(--cyan)', items: [
+      <Item lead="Key Attestation" sub="работает при любом источнике установки" />,
+      <Item lead="Подпись APK" sub="RuStore не переподписывает: digest наш" />,
+      <Item lead="Источник установки" sub="tier и аналитика по магазину" />,
+    ] },
+    { label: 'Коллаборация с RuStore', color: 'var(--magenta)', items: [
+      <Item lead="Приложение распознано" sub="пакет, подпись, версия как в магазине" />,
+      <Item lead="Аккаунт RuStore" sub="возраст аккаунта, покупки" />,
+      <Item lead="Активность устройства" sub="проверки от всех приложений на телефоне" />,
+      <Item lead="Метки устройства" sub="переживают переустановку приложения" />,
+      <Item lead="Риск окружения" sub="overlay, accessibility, захват экрана" />,
+    ] },
+  ],
+  conclusion: 'Интеграцию делаем сами, коллаборация добавляет сигналы магазина',
+}
+
+export const rustoreSteps = detailSteps(rustore)
+export const RustoreSlide = ({ step }: { step: number }) => <DetailSlide {...rustore} step={step} />
 
 /* ---------- questions ---------- */
 

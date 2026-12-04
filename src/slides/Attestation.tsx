@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Header } from '../deck/Header'
-import { Reveal } from '../deck/DetailSlide'
+import { Notes, Reveal } from '../deck/DetailSlide'
 
 /* ---------- what the certificate carries ---------- */
 
@@ -13,7 +13,7 @@ const CHAIN = [
 
 const GROUPS: { label: string; color?: string; lines: string[]; note?: string }[] = [
   { label: 'Ключ', lines: ['TEE или StrongBox', 'не экспортируется'] },
-  { label: 'Приложение', lines: ['имя пакета', 'хэш подписи APK'], note: 'заполняет ОС: верно при закрытом загрузчике' },
+  { label: 'Приложение', lines: ['имя пакета', 'хэш подписи APK'], note: 'заполняет ОС: верно при закрытом загрузчике ¹' },
   { label: 'Устройство', lines: ['загрузчик заблокирован', 'verified boot', 'версия ОС и патчи'] },
   { label: 'Свежесть и отзыв', lines: ['одноразовый challenge Verifier', 'серийник по списку отзыва Google'] },
 ]
@@ -26,7 +26,7 @@ export function CertSlide({ step }: { step: number }) {
       <Header
         kicker="Device Binding · сертификат"
         title={<>Что подписывает <em>чип</em></>}
-        tagline="Подделать можно, только украв ключ аттестации"
+        tagline="Подделать можно украденным ключом аттестации или эксплойтом ОС"
       />
 
       <div style={{ position: 'absolute', left: 72, top: 286, width: 400 }}>
@@ -69,6 +69,7 @@ export function CertSlide({ step }: { step: number }) {
           </Reveal>
         </div>
       </div>
+      <Notes notes={['Quarkslab, август 2026: пакет и подпись записывает ОС, чип их не проверяет']} />
     </div>
   )
 }

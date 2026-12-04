@@ -39,7 +39,7 @@ export const matrix: MatrixSlideProps = {
   legend: { full: 'отсекает', part: 'мешает', none: 'не мешает' },
   highlight: 'all',
   note: 'экспертная оценка ⚠',
-  conclusion: 'Device Binding отсекает пять классов, остальные слои дорожают оставшиеся два',
+  conclusion: 'Device Binding отсекает пять классов, остальные слои удорожают оставшиеся два',
 }
 
 export const matrixStepsN = matrixSteps(matrix)
@@ -134,27 +134,19 @@ export function E2ESlide({ step }: { step: number }) {
 
 /* ---------- breaking everything together ---------- */
 
-const LADDER = [
-  { id: 'l1', name: 'Скрипт, повтор' },
-  { id: 'l2', name: 'Эмулятор, перепаковка, root' },
-  { id: 'l3', name: 'Root + утёкший keybox', hint: 'украденный ключ врёт: «загрузчик закрыт»' },
-  { id: 'l4', name: 'Ферма + автоматизация' },
-  { id: 'l5', name: 'Ферма + живые люди' },
-  { id: 'l6', name: 'Эксплойт ОС или TEE' },
-]
-
 export const ladder: VerdictSlideProps = {
   kicker: 'Сборка',
   title: <>Как ломают <em>всё вместе</em></>,
-  tagline: 'Остаются настоящие телефоны и люди',
-  attackers: LADDER,
+  tagline: 'Остаются обманутая аттестация и настоящие телефоны',
+  attackers: ATTACKERS,
   verdicts: {
-    l1: { status: 'closed', why: 'нет ключа в чипе' },
-    l2: { status: 'closed', why: 'аттестация это видит' },
-    l3: { status: 'partial', why: 'живёт до отзыва ключа, дни', next: 'отзыв, runtime, телеметрия' },
-    l4: { status: 'partial', why: 'телефон на поток, CPU на запрос', next: 'лимиты, PoW, поведение' },
-    l5: { status: 'partial', why: 'оплата человеческого времени', next: 'step-up, поведение' },
-    l6: { status: 'open', why: 'редко и дорого', next: 'мониторинг, отзыв' },
+    script: { status: 'closed', why: 'нет ключа в чипе' },
+    replay: { status: 'closed', why: 'nonce и время в подписи' },
+    emulator: { status: 'closed', why: 'нет аппаратного ключа и цепочки Google' },
+    repack: { status: 'closed', why: 'в сертификате чужая подпись APK' },
+    root: { status: 'closed', why: 'аттестация видит открытый загрузчик' },
+    keybox: { status: 'partial', why: 'keybox живёт от дней до месяцев, эксплойт редок и дорог', next: 'отзыв, патчи, лимиты, runtime' },
+    farm: { status: 'partial', why: 'телефон на поток, CPU на запрос, человек на операцию', next: 'лимиты, PoW, поведение, step-up' },
   },
   conclusion: 'Обход возможен, но дороже выгоды для большинства целей',
 }
@@ -172,7 +164,7 @@ export const options: DetailSlideProps = {
     { label: 'Базовый', items: [
       <Item lead="Device Binding, подпись, токен" sub="Key Attestation, App Attest, WebView как запасной" />,
       <Item lead="Отсекает 5 из 7" sub="скрипт, повтор, эмулятор, перепаковка, root" />,
-      <Item lead="Остаётся" sub="утёкший keybox, фермы" />,
+      <Item lead="Остаётся" sub="keybox или эксплойт, фермы" />,
       <Item lead="Для чего" sub="скрейпинг и массовые регистрации" />,
       <Item lead="Цена для клиента" sub="без трения: подпись в чипе на запрос" />,
     ] },
