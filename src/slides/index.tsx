@@ -17,7 +17,7 @@ const DB = 'Device Binding'
 export const slides: SlideDef[] = [
   { id: 'title', section: 'Вступление', title: 'Защита мобильного API', steps: 0, render: () => <TitleSlide /> },
   { id: 'attackers', section: 'Вступление', title: 'От кого защищаться', steps: 0, render: () => <AttackersSlide /> },
-  { id: 'evaluate', section: 'Вступление', title: 'Как оцениваю', steps: evaluateSteps, render: (s) => <EvaluateSlide step={s} /> },
+  { id: 'evaluate', section: 'Вступление', title: 'Как оцениваем', steps: evaluateSteps, render: (s) => <EvaluateSlide step={s} /> },
 
   { id: 'hash', section: 'Как сейчас', title: 'Hash-подпись', steps: hashSteps, render: (s) => <HashSlide step={s} /> },
   { id: 'hash-detail', section: 'Как сейчас', title: 'Hash: почему ломается', steps: hashDetailSteps, render: (s) => <HashDetailSlide step={s} /> },

@@ -78,7 +78,7 @@ const runtime: Layer = {
         <Item lead="Скрытый Frida" sub="форки без артефактов, Zygisk-инъекция" />,
         <Item lead="Патч проверок в APK" sub="меняет подпись: ловит аттестация" />,
       ] },
-      { label: 'Мой подход', color: 'var(--violet)', items: [
+      { label: 'Подход', color: 'var(--violet)', items: [
         <Item lead="Сигналы уходят на сервер" sub="решение принимает Verifier" />,
         <Item lead="Проверки меняются" sub="от сборки к сборке" />,
         <Item lead="Свежесть" sub="сигналы при каждом refresh" />,
@@ -138,7 +138,7 @@ const vm: Layer = {
         <Item lead="VM как оракул" sub="запускать, не разбирая" />,
         <Item lead="PoW на мощном железе" sub="дешевле, чем на телефоне" />,
       ] },
-      { label: 'Мой подход', color: 'var(--violet)', items: [
+      { label: 'Подход', color: 'var(--violet)', items: [
         <Item lead="VM только для ключевых сигналов" sub="остальной SDK обычный" />,
         <Item lead="Байткод с сервера" sub="Google Play допускает код в интерпретаторе" />,
         <Item lead="Сложность PoW по tier" sub="честным почти ноль" />,
@@ -160,7 +160,7 @@ const telemetry: Layer = {
   main: {
     kicker: 'Телеметрия',
     title: <>Телеметрия и <em>согласованность</em></>,
-    tagline: 'Ищу несостыковки',
+    tagline: 'Ищем несостыковки',
     lanes: [
       { id: 'sdk', label: 'SDK', kind: 'app' },
       { id: 'ver', label: 'Qrator Verifier', kind: 'verifier' },
@@ -181,7 +181,7 @@ const telemetry: Layer = {
   },
   detail: {
     kicker: 'Телеметрия · детали',
-    title: <>Телеметрия: <em>что ищу</em></>,
+    title: <>Телеметрия: <em>что ищем</em></>,
     tagline: 'Каждый признак слабый, вместе сильные',
     columns: [
       { label: 'Кто делает', items: [
@@ -190,7 +190,7 @@ const telemetry: Layer = {
         <Item lead="F5 Shape" sub="заголовки SDK и обновляемая политика" ex="сервис переводов: 50 приложений" />,
         <Item lead="Fingerprint" sub="Smart Signals: эмулятор, Frida, root" />,
       ] },
-      { label: 'Что ищу', color: 'var(--cyan)', items: [
+      { label: 'Что ищем', color: 'var(--cyan)', items: [
         <Item lead="Несостыковки" sub="аттестация говорит одно, ОС другое" />,
         <Item lead="Признаки фермы" sub="всегда на зарядке, без движения, без SIM" />,
         <Item lead="Кластеры" sub="тысячи установок с одних сетей" />,
@@ -255,7 +255,7 @@ const behavior: Layer = {
         <Item lead="Размазать по установкам" sub="переустановки и телефоны" />,
         <Item lead="Живые люди" sub="кликфермы" />,
       ] },
-      { label: 'Мой подход', color: 'var(--violet)', items: [
+      { label: 'Подход', color: 'var(--violet)', items: [
         <Item lead="Лимиты на регистрацию" sub="переустановка тоже стоит попытки" />,
         <Item lead="Модели на трафике клиента" sub="нужны данные и разметка" />,
         <Item lead="Мягкие действия" sub="лимит, задержка, step-up" />,

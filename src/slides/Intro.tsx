@@ -17,7 +17,7 @@ const costColor = (v: number) => (v <= 2 ? 'var(--red)' : v === 3 ? 'var(--amber
 export function AttackersSlide() {
   return (
     <div style={{ position: 'absolute', inset: 0, padding: '64px 72px 0' }}>
-      <Header kicker="Вступление" title={<>От кого <em>защищаться</em></>} tagline="Семь классов, по ним оцениваю каждый слой" />
+      <Header kicker="Вступление" title={<>От кого <em>защищаться</em></>} tagline="Семь классов, по ним оцениваем каждый слой" />
       <div style={{ position: 'absolute', left: 72, right: 72, top: 268 }}>
         {ATTACKERS.map((a) => (
           <div key={a.id} style={{ display: 'grid', gridTemplateColumns: '360px 1fr 220px', alignItems: 'center', height: 62, borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
@@ -38,7 +38,7 @@ export function AttackersSlide() {
 
 export const evaluate: DetailSlideProps = {
   kicker: 'Вступление',
-  title: <>Как <em>оцениваю</em></>,
+  title: <>Как <em>оцениваем</em></>,
   tagline: 'Доказать, удорожить, оценить',
   columns: [
     { label: 'Доказать', items: [

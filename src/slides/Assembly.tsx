@@ -170,22 +170,28 @@ export const options: DetailSlideProps = {
   tagline: 'Профиль под задачу клиента',
   columns: [
     { label: 'Базовый', items: [
-      <Item lead="Device Binding, подпись, токен" />,
-      <Item lead="Отсекает" sub="скрипты, повтор, эмуляторы, перепаковку, root" />,
-      <Item lead="Цена для клиента" sub="почти без трения, малый размер" />,
+      <Item lead="Device Binding, подпись, токен" sub="Key Attestation, App Attest, WebView как запасной" />,
+      <Item lead="Отсекает 5 из 7" sub="скрипт, повтор, эмулятор, перепаковка, root" />,
+      <Item lead="Остаётся" sub="утёкший keybox, фермы" />,
+      <Item lead="Для чего" sub="скрейпинг и массовые регистрации" />,
+      <Item lead="Цена для клиента" sub="без трения: подпись в чипе на запрос" />,
     ] },
     { label: 'Сильный', color: 'var(--cyan)', items: [
-      <Item lead="+ runtime, телеметрия, поведение" />,
-      <Item lead="Добавляет" sub="сужает keybox-сценарий и фермы" />,
-      <Item lead="Цена для клиента" sub="размер SDK, фоновые сигналы" />,
+      <Item lead="+ runtime, телеметрия, поведение" sub="сигналы в Verifier, аналитика на Edge" />,
+      <Item lead="Сужает keybox и фермы" sub="следы root, несостыковки модели, ритм установки" />,
+      <Item lead="Остаётся" sub="аккуратная ферма, люди за деньги" />,
+      <Item lead="Для чего" sub="бонусы, промокоды, перепродажа" />,
+      <Item lead="Цена для клиента" sub="больше SDK, фоновые сигналы; данные для моделей" />,
     ] },
     { label: 'Максимальный', color: 'var(--magenta)', items: [
-      <Item lead="+ VM + PoW, step-up" />,
-      <Item lead="Добавляет" sub="удорожает массовые фермы и дорогие операции" />,
-      <Item lead="Цена для клиента" sub="CPU и трение на step-up" />,
+      <Item lead="+ VM + PoW, step-up" sub="байткод с сервера, PoW по tier, биометрия по риску" />,
+      <Item lead="Дорожает каждый запрос" sub="VM разбирать на каждую версию, человек на риске" />,
+      <Item lead="Остаётся" sub="люди за деньги, эксплойты ОС и TEE" />,
+      <Item lead="Для чего" sub="финансы и дорогие операции" />,
+      <Item lead="Цена для клиента" sub="CPU на слабых телефонах, step-up для части честных" />,
     ] },
   ],
-  conclusion: 'Предлагаю «Сильный» по умолчанию',
+  conclusion: 'Предлагаю «Сильный» по умолчанию: закрывает основное без трения для пользователя',
 }
 
 export const optionsSteps = detailSteps(options)

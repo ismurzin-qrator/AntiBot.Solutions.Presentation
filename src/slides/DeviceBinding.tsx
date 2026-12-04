@@ -41,7 +41,7 @@ export const bindingDetail: DetailSlideProps = {
       <Item lead="Ферма устройств" sub="живой телефон подписывает, ключ не отдаёт" />,
       <Item lead="Эксплойт ОС или TEE" sub="root без разблокировки: редко и дорого" />,
     ] },
-    { label: 'Чем закрываю', color: 'var(--violet)', items: [
+    { label: 'Чем закрывается', color: 'var(--violet)', items: [
       <Item lead="Список отзыва Google" sub="утёкший keybox отзывают за дни" />,
       <Item lead="Лимиты на установку" sub="ферма упирается в число телефонов" />,
       <Item lead="Runtime-сигналы и refresh" sub="видят изменения после регистрации" />,
