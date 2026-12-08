@@ -46,11 +46,11 @@ export const evaluate: DetailSlideProps = {
       <Item lead="Ответ: да или нет" sub="подделать можно, только украв ключ" />,
     ] },
     { label: 'Удорожить', color: 'var(--cyan)', items: [
-      <Item lead="Помешать разбирать и подменять" sub="runtime-защита, VM, PoW" />,
+      <Item lead="Помешать разбирать и подменять" sub="RASP, виртуализация кода, PoW" />,
       <Item lead="Ответ: сколько стоит обход" sub="от часов до недель на версию" />,
     ] },
     { label: 'Оценить', color: 'var(--magenta)', items: [
-      <Item lead="Сигналы и поведение" sub="телеметрия, поведение, step-up" />,
+      <Item lead="Сигналы и поведение" sub="сигналы устройства, аналитика, step-up" />,
       <Item lead="Ответ: вероятность" sub="нужны данные и пороги" />,
     ] },
   ],

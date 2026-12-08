@@ -64,7 +64,7 @@ export function CertSlide({ step }: { step: number }) {
               <span>Frida и hooks</span>
               <span>root через эксплойт</span>
               <span>автоматизацию UI на настоящем телефоне</span>
-              <span style={{ color: 'var(--muted)' }}>→ runtime-слой и поведение</span>
+              <span style={{ color: 'var(--muted)' }}>→ RASP и поведенческая аналитика</span>
             </motion.div>
           </Reveal>
         </div>

@@ -11,10 +11,10 @@ const LAYERS = [
   { id: 'hash', label: 'Hash' },
   { id: 'wv', label: 'WebView' },
   { id: 'db', label: 'Device Binding' },
-  { id: 'rt', label: 'Runtime' },
-  { id: 'vm', label: 'VM + PoW' },
-  { id: 'tl', label: 'Телеметрия' },
-  { id: 'bh', label: 'Поведение' },
+  { id: 'rt', label: 'RASP' },
+  { id: 'vm', label: 'Виртуализация + PoW' },
+  { id: 'tl', label: 'Сигналы устройства' },
+  { id: 'bh', label: 'Поведенческая аналитика' },
   { id: 'su', label: 'Step-up' },
   { id: 'all', label: 'Вместе' },
 ]
@@ -29,7 +29,7 @@ export const matrix: MatrixSlideProps = {
   cols: LAYERS,
   cells: {
     script: row('none', 'part', 'full', 'none', 'part', 'part', 'part', 'part', 'full'),
-    replay: row('none', 'none', 'full', 'none', 'part', 'none', 'part', 'na', 'full'),
+    replay: row('none', 'part', 'full', 'none', 'part', 'none', 'part', 'na', 'full'),
     emulator: row('none', 'part', 'full', 'part', 'part', 'part', 'none', 'none', 'full'),
     repack: row('none', 'none', 'full', 'part', 'na', 'none', 'none', 'none', 'full'),
     root: row('none', 'none', 'full', 'part', 'na', 'none', 'none', 'none', 'full'),
@@ -49,9 +49,9 @@ export const MatrixSummarySlide = ({ step }: { step: number }) => <MatrixSlide {
 
 const MODULES = [
   { name: 'Core', sub: 'Device Binding · подпись · токен', core: true },
-  { name: 'Runtime-сигналы', sub: 'root · hooks · целостность' },
-  { name: 'Телеметрия', sub: 'датчики · сеть · батарея' },
-  { name: 'VM + PoW', sub: 'байткод с сервера' },
+  { name: 'RASP-сигналы', sub: 'root · hooks · целостность' },
+  { name: 'Сигналы устройства', sub: 'датчики · сеть · батарея' },
+  { name: 'Виртуализация + PoW', sub: 'байткод с сервера' },
   { name: 'Step-up UI', sub: 'биометрия · челлендж' },
   { name: 'Адаптеры', sub: 'OkHttp · Ktor · URLSession · React Native' },
 ]
@@ -145,8 +145,8 @@ export const ladder: VerdictSlideProps = {
     emulator: { status: 'closed', why: 'нет аппаратного ключа и цепочки Google' },
     repack: { status: 'closed', why: 'в сертификате чужая подпись APK' },
     root: { status: 'closed', why: 'аттестация видит открытый загрузчик' },
-    keybox: { status: 'partial', why: 'keybox живёт от дней до месяцев, эксплойт редок и дорог', next: 'отзыв, патчи, лимиты, runtime' },
-    farm: { status: 'partial', why: 'телефон на поток, CPU на запрос, человек на операцию', next: 'лимиты, PoW, поведение, step-up' },
+    keybox: { status: 'partial', why: 'keybox живёт от дней до месяцев, эксплойт редок и дорог', next: 'отзыв, патчи, лимиты, RASP' },
+    farm: { status: 'partial', why: 'телефон на поток, CPU на запрос, человек на операцию', next: 'лимиты, PoW, аналитика, step-up' },
   },
   conclusion: 'Обход возможен, но дороже выгоды для большинства целей',
 }
@@ -169,14 +169,14 @@ export const options: DetailSlideProps = {
       <Item lead="Цена для клиента" sub="без трения: подпись в чипе на запрос" />,
     ] },
     { label: 'Сильный', color: 'var(--cyan)', items: [
-      <Item lead="+ runtime, телеметрия, поведение" sub="сигналы в Verifier, аналитика на Edge" />,
+      <Item lead="+ RASP, сигналы устройства, аналитика" sub="сигналы в Verifier, риск-скоринг на Edge" />,
       <Item lead="Сужает keybox и фермы" sub="следы root, несостыковки модели, ритм установки" />,
       <Item lead="Остаётся" sub="аккуратная ферма, люди за деньги" />,
       <Item lead="Для чего" sub="бонусы, промокоды, перепродажа" />,
-      <Item lead="Цена для клиента" sub="больше SDK, фоновые сигналы; данные для моделей" />,
+      <Item lead="Цена для клиента" sub="больше SDK, фоновые сигналы, данные для моделей" />,
     ] },
     { label: 'Максимальный', color: 'var(--magenta)', items: [
-      <Item lead="+ VM + PoW, step-up" sub="байткод с сервера, PoW по tier, биометрия по риску" />,
+      <Item lead="+ виртуализация + PoW, step-up" sub="байткод с сервера, PoW по tier, биометрия по риску" />,
       <Item lead="Дорожает каждый запрос" sub="VM разбирать на каждую версию, человек на риске" />,
       <Item lead="Остаётся" sub="люди за деньги, эксплойты ОС и TEE" />,
       <Item lead="Для чего" sub="финансы и дорогие операции" />,

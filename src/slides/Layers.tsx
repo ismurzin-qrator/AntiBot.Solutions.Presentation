@@ -6,7 +6,7 @@ import type { SlideDef } from '../deck/types'
 import { Warn } from '../deck/ui'
 import { ATTACKERS, DB_BASE } from './attackers'
 
-interface Layer {
+export interface Layer {
   id: string
   name: string
   main: TechSlideProps
@@ -36,12 +36,12 @@ function layerSlides(l: Layer, section: string): SlideDef[] {
   ]
 }
 
-const runtime: Layer = {
+export const runtime: Layer = {
   id: 'runtime',
-  name: 'Runtime-защита',
+  name: 'RASP',
   main: {
-    kicker: 'Runtime-защита',
-    title: <>Runtime-<em>защита</em></>,
+    kicker: 'RASP · Runtime Application Self-Protection',
+    title: <>RASP: <em>самозащита в рантайме</em></>,
     tagline: 'Видит то, чего не видит аттестация',
     lanes: [
       { id: 'sdk', label: 'SDK', kind: 'app' },
@@ -49,7 +49,7 @@ const runtime: Layer = {
       { id: 'edge', label: 'Qrator Edge', kind: 'edge' },
     ],
     msgs: [
-      { from: 'sdk', to: 'ver', label: 'сигналы runtime', code: 'root · hooks · отладчик · эмулятор · целостность', tone: 'neutral' },
+      { from: 'sdk', to: 'ver', label: 'RASP-сигналы', code: 'root · hooks · отладчик · эмулятор · целостность', tone: 'neutral' },
       { from: 'ver', to: 'sdk', label: 'токен с tier', tone: 'accent' },
       { from: 'sdk', to: 'edge', label: 'запрос + токен', tone: 'ok' },
       { from: 'edge', to: 'sdk', label: 'ответ по tier', tone: 'neutral' },
@@ -63,15 +63,16 @@ const runtime: Layer = {
     evidence: 'OWASP MASVS-RESILIENCE, каталоги RASP',
   },
   detail: {
-    kicker: 'Runtime-защита · детали',
-    title: <>Runtime: <em>кто делает и как обходят</em></>,
+    kicker: 'RASP · детали',
+    title: <>RASP: <em>кто делает и как обходят</em></>,
     tagline: 'Гонка вооружений, ценна вместе с аттестацией',
     columns: [
       { label: 'Кто делает', items: [
-        <Item lead="Guardsquare" sub="DexGuard, iXGuard" ex="клиентов не называет" />,
+        <Item lead="Guardsquare" sub="DexGuard, iXGuard, клиентов не называет" />,
         <Item lead="Promon" sub="SHIELD" ex="Raiffeisenbank CZ, MONETA Money Bank" />,
         <Item lead="Appdome" sub="без кода, в CI" ex="Banco Galicia" />,
         <Item lead="Talsec freeRASP" sub="открытый каталог проверок" />,
+        <Item lead="Approov" sub="RASP-сигналы уходят в облако, решение в токене" />,
       ] },
       { label: 'Как обходят', color: 'var(--red)', items: [
         <Item lead="Скрытие root" sub="Shamiko, KernelSU, APatch" />,
@@ -89,18 +90,18 @@ const runtime: Layer = {
   },
   verdict: {
     tagline: 'Root-сценарий дорожает',
-    keybox: ['часть средств скрытия root видна', 'телеметрия, поведение'],
-    farm: ['видит отладку и режим разработчика', 'поведение, лимиты'],
+    keybox: ['часть средств скрытия root видна', 'сигналы устройства, аналитика'],
+    farm: ['видит отладку и режим разработчика', 'аналитика, лимиты'],
     conclusion: 'Сужает root-сценарий, ферме почти не мешает',
   },
 }
 
-const vm: Layer = {
+export const vm: Layer = {
   id: 'vm',
-  name: 'VM + PoW',
+  name: 'Виртуализация кода + PoW',
   main: {
-    kicker: 'VM + PoW',
-    title: <>Своя VM + <em>Proof-of-Work</em></>,
+    kicker: 'Виртуализация кода + Proof-of-Work',
+    title: <>Виртуализация кода + <em>Proof-of-Work</em></>,
     tagline: 'Разбор дороже атаки',
     lanes: [
       { id: 'sdk', label: 'SDK', kind: 'app' },
@@ -114,16 +115,16 @@ const vm: Layer = {
       { from: 'sdk', to: 'edge', label: 'запрос + результат', tone: 'ok' },
     ],
     points: [
-      { label: 'VM', text: 'Логику сбора сигналов не прочитать статически, и она меняется' },
+      { label: 'Виртуализация', text: 'Логику сбора сигналов не прочитать статически, и она меняется' },
       { label: 'PoW', text: 'Каждый запрос стоит CPU: дорого для массового трафика' },
       { label: 'Не даёт', text: 'Защиты редких дорогих операций: PoW для них дёшев', tone: 'bad' },
     ],
     cost: { level: 3, word: 'недели на версию' },
-    evidence: 'Kasada, исследование VM 2025; Laurie & Clayton 2004',
+    evidence: 'Kasada, исследование VM 2025, Laurie & Clayton 2004',
   },
   detail: {
-    kicker: 'VM + PoW · детали',
-    title: <>VM + PoW: <em>кто делает и как обходят</em></>,
+    kicker: 'Виртуализация + PoW · детали',
+    title: <>Виртуализация + PoW: <em>кто делает и как обходят</em></>,
     tagline: 'Подход Kasada в мобильном SDK',
     columns: [
       { label: 'Кто делает', items: [
@@ -148,18 +149,18 @@ const vm: Layer = {
   },
   verdict: {
     tagline: 'Цена растёт, классы остаются',
-    keybox: ['разбирать VM заново на каждую версию', 'телеметрия, поведение'],
-    farm: ['PoW тратит CPU на каждый запрос', 'поведение, лимиты'],
+    keybox: ['разбирать VM заново на каждую версию', 'сигналы устройства, аналитика'],
+    farm: ['PoW тратит CPU на каждый запрос', 'аналитика, лимиты'],
     conclusion: 'Повышает цену обеих оставшихся атак',
   },
 }
 
-const telemetry: Layer = {
+export const telemetry: Layer = {
   id: 'telemetry',
-  name: 'Телеметрия',
+  name: 'Сигналы устройства',
   main: {
-    kicker: 'Телеметрия',
-    title: <>Телеметрия и <em>согласованность</em></>,
+    kicker: 'Сигналы устройства · device intelligence',
+    title: <>Сигналы устройства и <em>согласованность</em></>,
     tagline: 'Ищем несостыковки',
     lanes: [
       { id: 'sdk', label: 'SDK', kind: 'app' },
@@ -167,7 +168,7 @@ const telemetry: Layer = {
       { id: 'edge', label: 'Qrator Edge', kind: 'edge' },
     ],
     msgs: [
-      { from: 'sdk', to: 'ver', label: 'телеметрия', code: 'датчики · батарея · сеть · экран · аптайм', tone: 'neutral' },
+      { from: 'sdk', to: 'ver', label: 'сигналы устройства', code: 'датчики · батарея · сеть · экран · аптайм', tone: 'neutral' },
       { from: 'ver', to: 'sdk', label: 'tier', code: 'сверено с аттестацией и историей', tone: 'accent' },
       { from: 'sdk', to: 'edge', label: 'запрос + токен', tone: 'ok' },
     ],
@@ -177,11 +178,11 @@ const telemetry: Layer = {
       { label: 'Не даёт', text: 'Ответа по одному признаку: работает статистика', tone: 'bad' },
     ],
     cost: { level: 3, word: 'недели' },
-    evidence: 'HUMAN, Akamai, Fingerprint; сверка — мой дизайн',
+    evidence: 'HUMAN, Akamai, Fingerprint',
   },
   detail: {
-    kicker: 'Телеметрия · детали',
-    title: <>Телеметрия: <em>что ищем</em></>,
+    kicker: 'Сигналы устройства · детали',
+    title: <>Сигналы устройства: <em>что ищем</em></>,
     tagline: 'Каждый признак слабый, вместе сильные',
     columns: [
       { label: 'Кто делает', items: [
@@ -198,7 +199,7 @@ const telemetry: Layer = {
       ] },
       { label: 'Как обходят', color: 'var(--red)', items: [
         <Item lead="Подмена значений" sub="нужен root: ловит аттестация, кроме keybox и эксплойта" />,
-        <Item lead="Реплей телеметрии" sub="записанной с живых устройств" />,
+        <Item lead="Реплей сигналов" sub="записанных с живых устройств" />,
         <Item lead="Разнообразная ферма" sub="дорого: разные модели и сети" />,
       ] },
     ],
@@ -206,29 +207,29 @@ const telemetry: Layer = {
   },
   verdict: {
     tagline: 'Ферма становится заметной',
-    keybox: ['ключ от другой модели даёт несостыковки', 'поведение'],
-    farm: ['одинаковые телефоны на зарядке, без движения', 'поведение, step-up'],
+    keybox: ['ключ от другой модели даёт несостыковки', 'аналитика'],
+    farm: ['одинаковые телефоны на зарядке, без движения', 'аналитика, step-up'],
     conclusion: 'Ферма становится заметной и дорогой',
   },
 }
 
-const behavior: Layer = {
+export const behavior: Layer = {
   id: 'behavior',
-  name: 'Поведение',
+  name: 'Поведенческая аналитика',
   main: {
-    kicker: 'Поведение на Edge',
-    title: <>Поведение на <em>Edge</em></>,
-    tagline: 'Настоящий телефон всё равно ведёт себя как бот',
+    kicker: 'Поведенческая аналитика · риск-скоринг',
+    title: <>Поведенческая <em>аналитика</em></>,
+    tagline: 'Риск установки по её истории управляет tier',
     lanes: [
       { id: 'sdk', label: 'SDK', kind: 'app' },
       { id: 'edge', label: 'Qrator Edge', kind: 'edge' },
-      { id: 'ana', label: 'Аналитика', kind: 'verifier' },
+      { id: 'ana', label: 'Риск-скоринг', kind: 'verifier' },
       { id: 'origin', label: 'Origin', kind: 'origin' },
     ],
     msgs: [
       { from: 'sdk', to: 'edge', label: 'запросы', code: 'installation_id из токена', tone: 'ok' },
       { from: 'edge', to: 'ana', label: 'события', code: 'ритм · порядок · граф', tone: 'neutral' },
-      { from: 'ana', to: 'edge', label: 'риск установки', tone: 'accent' },
+      { from: 'ana', to: 'edge', label: 'риск → tier установки', tone: 'accent' },
       { from: 'edge', to: 'origin', label: 'пропустить или лимит', tone: 'ok' },
     ],
     points: [
@@ -240,8 +241,8 @@ const behavior: Layer = {
     evidence: 'практика Edge: Akamai, Cloudflare, Qrator',
   },
   detail: {
-    kicker: 'Поведение · детали',
-    title: <>Поведение: <em>сигналы и обход</em></>,
+    kicker: 'Поведенческая аналитика · детали',
+    title: <>Поведенческая аналитика: <em>сигналы и обход</em></>,
     tagline: 'Аналитика на стороне Qrator',
     columns: [
       { label: 'Сигналы', color: 'var(--cyan)', items: [
@@ -275,7 +276,7 @@ const behavior: Layer = {
   },
 }
 
-const stepup: Layer = {
+export const stepup: Layer = {
   id: 'stepup',
   name: 'Step-up',
   main: {
@@ -334,9 +335,9 @@ const stepup: Layer = {
 }
 
 export const layerDefs: SlideDef[] = [
-  ...layerSlides(runtime, 'Runtime-защита'),
-  ...layerSlides(vm, 'VM + PoW'),
-  ...layerSlides(telemetry, 'Телеметрия'),
-  ...layerSlides(behavior, 'Поведение'),
+  ...layerSlides(runtime, 'RASP'),
+  ...layerSlides(vm, 'Виртуализация + PoW'),
+  ...layerSlides(telemetry, 'Сигналы устройства'),
+  ...layerSlides(behavior, 'Поведенческая аналитика'),
   ...layerSlides(stepup, 'Step-up'),
 ]

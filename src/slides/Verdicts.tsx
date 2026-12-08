@@ -12,8 +12,8 @@ export const hashVerdict: VerdictSlideProps = {
     emulator: { status: 'open', why: 'устройство не проверяется', next: 'аттестация' },
     repack: { status: 'open', why: 'подпись APK не проверяется', next: 'аттестация' },
     root: { status: 'open', why: 'состояние устройства неизвестно', next: 'аттестация' },
-    keybox: { status: 'open', why: 'проходит и без этого', next: 'runtime, поведение' },
-    farm: { status: 'open', why: 'проходит и без этого', next: 'лимиты, поведение' },
+    keybox: { status: 'open', why: 'проходит и без этого', next: 'RASP, аналитика' },
+    farm: { status: 'open', why: 'проходит и без этого', next: 'лимиты, аналитика' },
   },
   conclusion: 'Hash не отсекает ни один класс атакующих',
 }
@@ -29,8 +29,8 @@ export const bindingVerdict: VerdictSlideProps = {
     emulator: { status: 'closed', why: 'нет аппаратного ключа и цепочки Google' },
     repack: { status: 'closed', why: 'в сертификате чужая подпись APK' },
     root: { status: 'closed', why: 'загрузчик открыт, а разблокировка стирает ключи' },
-    keybox: { status: 'open', why: 'аттестация подделана или ОС взломана после загрузки', next: 'отзыв, патчи, лимиты, runtime' },
-    farm: { status: 'open', why: 'настоящие чипы, телефон подписывает по команде', next: 'лимиты, поведение, step-up' },
+    keybox: { status: 'open', why: 'аттестация подделана или ОС взломана после загрузки', next: 'отзыв, патчи, лимиты, RASP' },
+    farm: { status: 'open', why: 'настоящие чипы, телефон подписывает по команде', next: 'лимиты, аналитика, step-up' },
   },
   conclusion: 'Остаются обманутая аттестация и настоящие телефоны',
 }

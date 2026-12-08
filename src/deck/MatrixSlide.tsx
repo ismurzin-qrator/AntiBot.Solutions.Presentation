@@ -16,6 +16,8 @@ export interface MatrixSlideProps {
   /** Column that lights up on step 1. */
   highlight?: string
   note?: string
+  /** Minimum row height; lower it for long tables. */
+  rowH?: number
   conclusion: ReactNode
 }
 
@@ -51,7 +53,7 @@ export function MatrixSlide(p: MatrixSlideProps & { step: number }) {
           ))}
         </div>
         {p.rows.map((r) => (
-          <div key={r.id} style={{ display: 'grid', gridTemplateColumns: grid, alignItems: 'stretch', minHeight: 52, borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+          <div key={r.id} style={{ display: 'grid', gridTemplateColumns: grid, alignItems: 'stretch', minHeight: p.rowH ?? 52, borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
             <div style={{ alignSelf: 'center', padding: r.hint ? '6px 0' : 0 }}>
               <div style={{ fontSize: 18, fontWeight: 600, color: r.accent ? 'var(--teal)' : 'var(--text)' }}>{r.name}</div>
               {r.hint && <div style={{ fontSize: 13.5, color: 'var(--muted)', marginTop: 2, lineHeight: 1.3, paddingRight: 12 }}>{r.hint}</div>}

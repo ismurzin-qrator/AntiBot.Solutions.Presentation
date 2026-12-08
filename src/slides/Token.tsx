@@ -84,7 +84,7 @@ export const poisoned: TechSlideProps = {
     { label: 'Похоже делает', text: 'Approov: токен подписан неверным секретом' },
     { label: 'Вывод', text: 'Не отсекает новых атакующих, но растягивает каждую попытку обхода', tone: 'ok' },
   ],
-  evidence: 'документация Approov; шифрованный tier — рассуждение',
+  evidence: 'документация Approov',
 }
 
 export const poisonedSteps = techSteps(poisoned)

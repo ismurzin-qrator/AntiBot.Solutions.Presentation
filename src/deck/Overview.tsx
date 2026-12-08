@@ -18,7 +18,7 @@ function Thumb({ slide, n, active, onClick }: { slide: SlideDef; n: number; acti
   )
 }
 
-export function Overview({ slides, current, onPick }: { slides: SlideDef[]; current: number; onPick: (i: number) => void }) {
+export function Overview({ slides, label, current, onPick }: { slides: SlideDef[]; label: string; current: number; onPick: (i: number) => void }) {
   const sections: { name: string; items: { s: SlideDef; i: number }[] }[] = []
   slides.forEach((s, i) => {
     const last = sections[sections.length - 1]
@@ -27,6 +27,7 @@ export function Overview({ slides, current, onPick }: { slides: SlideDef[]; curr
   })
   return (
     <div className="overview">
+      <div className="label" style={{ marginBottom: 8 }}>{label} · {slides.length} слайдов · D переключает версию</div>
       <MotionConfig reducedMotion="always">
         {sections.map((sec) => (
           <div key={sec.name}>

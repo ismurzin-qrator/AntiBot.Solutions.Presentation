@@ -15,7 +15,7 @@ function readHash(n: number): number {
   return Math.min(Math.max(parseInt(m[1], 10) - 1, 0), n - 1)
 }
 
-export function Deck({ slides }: { slides: SlideDef[] }) {
+export function Deck({ slides, label, onSwitch }: { slides: SlideDef[]; label: string; onSwitch: (id: string) => void }) {
   const n = slides.length
   const [pos, setPos] = useState<Pos>(() => ({ i: readHash(n), s: 0 }))
   const [dir, setDir] = useState(1)
@@ -86,6 +86,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
         else prev()
       } else if (k === 'Home') go(0)
       else if (k === 'End') go(n - 1, slides[n - 1].steps)
+      else if (k === 'd' || k === 'D') onSwitch(slides[pos.i].id)
       else if (k === 'f' || k === 'F') {
         if (document.fullscreenElement) document.exitFullscreen()
         else document.documentElement.requestFullscreen()
@@ -93,14 +94,14 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [next, prev, go, overview, pos.i, n, slides])
+  }, [next, prev, go, overview, pos.i, n, slides, onSwitch])
 
   const slide = slides[pos.i]
   const progress = ((pos.i + (slide.steps ? pos.s / slide.steps : 1)) / n) * 100
 
   return (
     <div className="viewport">
-      <Background index={pos.i} />
+      <Background index={pos.i} bare={slides[pos.i].bare} />
       <div className="stage" style={{ transform: `scale(${box.scale})`, left: box.left, top: box.top }}>
         <AnimatePresence mode="popLayout" custom={dir} initial={false}>
           <motion.div
@@ -127,6 +128,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
       {overview && (
         <Overview
           slides={slides}
+          label={label}
           current={pos.i}
           onPick={(i) => { go(i); setOverview(false) }}
         />

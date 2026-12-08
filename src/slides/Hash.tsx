@@ -32,6 +32,7 @@ export const hashDetail: DetailSlideProps = {
   tagline: 'Секрет в клиенте не секрет',
   columns: [
     { label: 'Слабые места', color: 'var(--red)', items: [
+      <Item lead="Подпись без устройства" sub="скрипт считает hash на сервере, телефон не нужен" />,
       <Item lead="Одна соль на версию" sub="все установки подписывают одинаково" />,
       <Item lead="Метод и тело не подписаны" sub="у Ленты не подписан и query" />,
       <Item lead="Нет nonce" sub="токен повторяется в окне времени" />,

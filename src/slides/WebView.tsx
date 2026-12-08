@@ -17,16 +17,16 @@ export const webview: TechSlideProps = {
     { from: 'app', to: 'edge', label: 'API-запрос', tone: 'neutral' },
     { from: 'edge', to: 'app', label: '403: нужна проверка', tone: 'bad' },
     { from: 'app', to: 'wv', label: 'открыть /validate/', tone: 'neutral' },
-    { from: 'wv', to: 'edge', label: 'JS + отпечаток', tone: 'accent' },
-    { from: 'edge', to: 'wv', label: 'cookie', tone: 'secret' },
+    { from: 'wv', to: 'edge', label: 'JS собрал данные', code: 'устройство · окружение', tone: 'accent' },
+    { from: 'edge', to: 'wv', label: 'токен в cookie', code: 'данные зашиты в токен', tone: 'secret' },
     { from: 'app', to: 'edge', label: 'повтор запроса с cookie', tone: 'ok' },
   ],
   points: [
-    { label: 'Доказывает', text: 'В этом процессе выполнился JS Qrator' },
-    { label: 'Не доказывает', text: 'Что это оригинальное приложение на настоящем устройстве', tone: 'bad' },
+    { label: 'Доказывает', text: 'В этом процессе выполнился JS Qrator, токен несёт данные устройства и окружения' },
+    { label: 'Не доказывает', text: 'Что данные настоящие: их собирает JS в процессе атакующего', tone: 'bad' },
   ],
   cost: { level: 2, word: 'дни' },
-  evidence: 'мой разбор Android SDK, аудит Ленты',
+  evidence: 'разбор Android SDK, аудит Ленты',
 }
 
 export const webviewDetail: DetailSlideProps = {
@@ -35,9 +35,9 @@ export const webviewDetail: DetailSlideProps = {
   tagline: 'Хорош как запасной путь',
   columns: [
     { label: 'Слабые места', color: 'var(--red)', items: [
-      <Item lead="Отпечаток собирается у атакующего" sub="JS работает в его процессе" />,
+      <Item lead="Данные собираются у атакующего" sub="JS в его процессе, значения подменяются" />,
       <Item lead="Нет привязки к приложению" sub="/validate/ доступен любому клиенту" />,
-      <Item lead="Cookie переносится" sub={<>привязка к устройству не подтверждена<Warn /></>} />,
+      <Item lead="Токен переносится" sub={<>сверка данных из токена с устройством не подтверждена<Warn /></>} />,
       <Item lead="Аудит Ленты" sub="подпись проходила без челленджа" />,
     ] },
     { label: 'Интеграция', color: 'var(--amber)', items: [
@@ -67,14 +67,14 @@ export const webviewVerdict: VerdictSlideProps = {
   attackers: ATTACKERS,
   verdicts: {
     script: { status: 'partial', why: 'нужно выполнить JS, потом cookie переносится', next: 'Device Binding' },
-    replay: { status: 'open', why: 'cookie живёт и переносится', next: 'подпись запроса' },
-    emulator: { status: 'open', why: 'WebView работает и на эмуляторе', next: 'аттестация' },
+    replay: { status: 'partial', why: 'токен выдаётся на время, потом нужна новая проверка', next: 'подпись запроса' },
+    emulator: { status: 'partial', why: 'JS видит часть признаков, но только из WebView', next: 'аттестация' },
     repack: { status: 'open', why: 'приложение не проверяется', next: 'аттестация' },
-    root: { status: 'open', why: 'отпечаток подменяется в процессе', next: 'аттестация' },
-    keybox: { status: 'open', why: 'проходит и без этого', next: 'runtime, поведение' },
-    farm: { status: 'open', why: 'проходит и без этого', next: 'лимиты, поведение' },
+    root: { status: 'open', why: 'данные окружения подменяются в процессе', next: 'аттестация' },
+    keybox: { status: 'open', why: 'проходит и без этого', next: 'RASP, аналитика' },
+    farm: { status: 'open', why: 'проходит и без этого', next: 'лимиты, аналитика' },
   },
-  conclusion: 'Отсекает только самые простые скрипты',
+  conclusion: 'Барьеры частичные, устройство и приложение не проверяются',
 }
 
 export const webviewSteps = techSteps(webview)

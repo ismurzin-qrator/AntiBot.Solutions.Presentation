@@ -8,7 +8,7 @@ import { Warn } from '../deck/ui'
 const FAMILIES = [
   { label: 'A · Платформы', lead: 'Аттестация от ОС', who: 'Play Integrity, Key Attestation, App Attest, HMS', apps: 'Google Wallet, Revolut, Uber, TikTok', color: 'var(--teal)' },
   { label: 'B · Брокеры аттестации', lead: 'Аттестация → свой токен', who: 'Firebase App Check, Approov, Radware', color: 'var(--teal)' },
-  { label: 'C · Телеметрия в заголовках', lead: 'Сенсор на каждый запрос', who: 'HUMAN, F5, Akamai, Kasada', apps: 'клиенты анонимны: ритейл, переводы', color: 'var(--cyan)' },
+  { label: 'C · Сигналы устройства в заголовках', lead: 'Сенсор на каждый запрос', who: 'HUMAN, F5, Akamai, Kasada', apps: 'клиенты анонимны: ритейл, переводы', color: 'var(--cyan)' },
   { label: 'D · Cookie + WebView', lead: 'Браузерная проверка в приложении', who: 'Servicepipe, DataDome, AWS WAF, Qrator сейчас', apps: 'AllTrails, Яндекс, Лента, Спортмастер', color: 'var(--amber)' },
   { label: 'E · Челленджи', lead: 'Доказать, что это человек', who: 'Arkose, reCAPTCHA, Turnstile, SmartCaptcha, GeeTest, hCaptcha', apps: 'Outlook, Roblox, Discord, Binance', color: 'var(--magenta)' },
   { label: 'F · RASP', lead: 'Защита самого приложения', who: 'Guardsquare, Promon, Appdome, freeRASP', apps: 'Raiffeisenbank CZ, MONETA, Banco Galicia', color: 'var(--violet)' },
@@ -40,8 +40,8 @@ const COLS = [
   { id: 'att', label: 'Аттестация' },
   { id: 'sign', label: 'Подпись запроса' },
   { id: 'sig', label: 'Сигналы устройства' },
-  { id: 'rasp', label: 'Runtime-защита' },
-  { id: 'vm', label: 'VM / PoW' },
+  { id: 'rasp', label: 'RASP' },
+  { id: 'vm', label: 'Виртуализация / PoW' },
   { id: 'edge', label: 'Решение на edge' },
 ]
 
@@ -73,7 +73,7 @@ export const compare: MatrixSlideProps = {
     qrator: r('full', 'full', 'full', 'full', 'part', 'full'),
   },
   legend: { full: 'есть', part: 'частично', none: 'не опубликовано' },
-  note: '? нет публичных данных · — не про это',
+  note: '? нет публичных данных · прочерк: не про это',
   conclusion: 'Аттестацию, подпись и решение на edge вместе публично документирует только Approov',
 }
 
@@ -97,7 +97,7 @@ export const servicepipe: DetailSlideProps = {
     { label: 'Qrator SDK · цель', items: [
       <Item lead="Платформы" sub="Android, iOS, React Native" />,
       <Item lead="Проверка" sub="Device Binding с аттестацией" />,
-      <Item lead="Сигналы" sub="runtime, телеметрия, поведение на Edge" />,
+      <Item lead="Сигналы" sub="RASP, сигналы устройства, поведенческая аналитика" />,
       <Item lead="Подпись" sub="каждого запроса ключом из чипа" />,
       <Item lead="Дополнительно" sub="аттестация как отдельный сервис" />,
     ] },
@@ -172,9 +172,9 @@ export const RustoreSlide = ({ step }: { step: number }) => <DetailSlide {...rus
 const QUESTIONS = [
   'Какой профиль SDK по умолчанию?',
   'Play Integrity: включать как опциональный сигнал?',
-  'VM + PoW: в первой версии или позже?',
+  'Виртуализация кода + PoW: в первой версии или позже?',
   'Реакция на отравленный токен: блок, лимит или step-up?',
-  'Поведенческий анализ: на Edge или отдельным сервисом?',
+  'Поведенческая аналитика: на Edge или отдельным сервисом?',
   'Аттестация как сервис: отдельный продукт?',
 ]
 

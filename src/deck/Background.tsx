@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 
 /** Quiet backdrop: two soft glows and two thin circles. The circles hide on the title slide, which draws its own. */
-export function Background({ index }: { index: number }) {
+export function Background({ index, bare }: { index: number; bare?: boolean }) {
   const shift = index % 2 === 0 ? 1 : -1
   return (
     <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
@@ -23,7 +23,7 @@ export function Background({ index }: { index: number }) {
       />
       <motion.svg
         viewBox="-500 -500 1000 1000"
-        animate={{ opacity: index === 0 ? 0 : 0.35, rotate: index * 6 }}
+        animate={{ opacity: index === 0 || bare ? 0 : 0.35, rotate: index * 6 }}
         transition={{ duration: 1.6, ease: [0.2, 0.7, 0.2, 1] }}
         style={{ position: 'absolute', width: '70vw', height: '70vw', right: '-34vw', top: '-34vw' }}
       >
